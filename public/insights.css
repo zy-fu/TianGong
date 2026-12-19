@@ -1,0 +1,18 @@
+.metrics{display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:18px 20px;display:grid;align-content:start;gap:2px}
+.metric strong{font-size:clamp(23px,2.3vw,38px);font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.metric p,.metric small{font-size:13px}
+.metric small{font-weight:600}
+.tableScroll{max-width:100%;overflow:auto}
+.dataTable{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dataTable tr+tr,.dataTable tbody{border-top:1px solid var(--line)}
+.dataTable :is(th,td){text-align:right;padding:15px 12px}
+.dataTable :is(th,td):first-child{text-align:left}
+.dataTable th{font-weight:500;color:var(--muted);font-size:13px;background:var(--soft)}
+.dataTable .link{padding:0}
+.receipt{white-space:pre-wrap;font-size:14px;line-height:1.8;margin:0}
+.railSection{font-size:11px;font-weight:450;color:#b3cbbd;letter-spacing:2px;line-height:15px;padding:10px 17px 4px}
+@media(min-width:681px){#rail{gap:3px;scrollbar-width:thin;scrollbar-color:#49755d transparent}.nav{padding-block:10px}.brand{padding-block:24px 15px}.railspace{min-height:10px}}
+@media(min-width:681px) and (max-height:822px){#rail{gap:2px}.brand{padding-block:16px 9px}.nav{padding-block:8px}.railSection{padding-block:8px 2px}}
+@media(max-width:1090px){.railSection{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.metric{padding:12px}.metrics{gap:10px}.metric p{font-size:12px}}

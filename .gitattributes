@@ -1,0 +1,10 @@
+* text=auto
+*.mjs text eol=lf
+*.js text eol=lf
+*.png binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.ps1 text eol=crlf
+docs/WebView2-*.txt -text -whitespace
+lib/vendor/quickjs/* -text -diff -whitespace

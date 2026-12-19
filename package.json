@@ -1,0 +1,16 @@
+{
+  "name": "tiangong-workbench",
+  "version": "4.0.0",
+  "description": "天工 · 多 AI 协作开发工作台",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs example/reading.test.mjs",
+    "check": "node tools/check.mjs --source",
+    "check:desktop": "node tools/check.mjs",
+    "audit:release": "node tools/audit.mjs"
+  }
+}

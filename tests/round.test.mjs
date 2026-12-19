@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {fixture,answer,until} from './helpers.mjs'
+
+test('分工视图把规划、手动调整的多人分工和汇总串起来，禁止跨项目串单',async t=>{
+ const {api,make,p,q}=await fixture(t)
+ const unrelated=await make({title:'无关的交付'})
+ const plan=await make({members:['codex'],title:'检查界面',kind:'plan'})
+ await api('reply',{t:plan.id,text:JSON.stringify({tasks:[{who:'qoder',prompt:'看按钮'}]})})
+ const job=await make({members:['qoder','deepseek'],title:'改按钮',fromTask:plan.id})
+ for(const it of p.tasks.filter(x=>x.group===job.group))await api('reply',{t:it.id,text:'完成 '+it.who})
+ await api('summary',{group:job.group})
+ const view=await api('round',{t:p.tasks[0].id})
+ assert.equal(view.title,'检查界面')
+ assert.equal(view.rows.length,4)
+ assert.equal(view.rows[0].excerpt,'看按钮')
+ assert.equal(view.rows.at(-1).role,'汇总')
+ assert.equal(view.rows.filter(r=>r.channel==='手动录入').length,3)
+ assert.ok(!view.rows.some(r=>r.id===unrelated.id))
+ await assert.rejects(api('round',{t:plan.id,p:q.id}),/不存在/)
+ await assert.rejects(api('create',{p:q.id,fromTask:plan.id,title:'另一个项目',goal:'另一个项目',members:['qoder']}),/不存在/)
+})
+
+test('分工视图只显示本次草稿的检查记录，区分草稿、写入及撤回',async t=>{
+ const {api,make}=await fixture(t)
+ const task=await make({kind:'code',files:['输出.md']})
+ const key={t:task.id}
+ const view=async()=>(await api('round',key)).rows[0]
+ await api('reply',{...key,text:answer('输出.md','草稿第一版')})
+ const first=await api('check',key)
+ assert.equal((await view()).check.id,first.id)
+ await api('review',{...key,ok:false,reason:'需要修改'})
+ assert.ok((await view()).previous)
+ assert.equal((await view()).reason,'需要修改')
+ await api('reply',{...key,text:answer('输出.md','草稿第二版')})
+ const v=await view()
+ assert.equal(v.write,'仅草稿')
+ assert.equal(v.excerpt,'草稿')
+ assert.equal(v.check,null)
+ assert.ok(!JSON.stringify(v).includes('草稿第二版'))
+ const second=await api('check',key)
+ await api('review',{...key,ok:true,reason:'复核通过'})
+ const args={...key,key:task.draft.key}
+ await api('apply',args)
+ assert.equal((await view()).check.id,second.id)
+ assert.equal((await view()).write,'已写入')
+ assert.equal((await view()).reason,'复核通过')
+ await api('undo',{...args,confirmed:true})
+ assert.equal((await view()).write,'已撤回')
+})
+test('一键协作的分工按执行阶段显示，汇总与分工分别计次，不混入指令和附带资料',async t=>{
+ const {api,make,queue}=await fixture(t,{worker:async(d,m,text)=>text.includes('成员标识')?JSON.stringify({tasks:[{who:'qoder',prompt:'检查按钮'}]}):'一段回答'.repeat(60)})
+ await api('notes',{text:'原始项目私有约定'})
+ const job=await make({kind:'chain',members:['qoder'],includeNotes:true})
+ await api('send',{ids:[job.id],confirmedChain:true})
+ await until(()=>!queue.jobs.size)
+ const view=await api('round',{t:job.id})
+ assert.deepEqual(view.rows.map(r=>r.kind),['plan','task','summary'])
+ assert.equal(view.rows.reduce((n,r)=>n+r.attempts,0),3)
+ assert.ok(view.rows.at(-1).excerpt.length<=166)
+ assert.ok(!JSON.stringify(view).includes('原始项目私有约定'))
+})

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 310" preserveAspectRatio="xMaxYMid slice">
+  <title>天工 · 江上纸舟</title>
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#e5e7cc"/><stop offset=".58" stop-color="#faf1d6"/><stop offset="1" stop-color="#cee0cd"/>
+    </linearGradient>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#7a9985"/><stop offset="1" stop-color="#e4e6c9"/>
+    </linearGradient>
+    <linearGradient id="near" x2=".08" y2="1">
+      <stop stop-color="#366557"/><stop offset="1" stop-color="#87a894"/>
+    </linearGradient>
+    <linearGradient id="ripples">
+      <stop stop-color="#f7f6e8" stop-opacity="0"/><stop offset=".48" stop-color="#fffae6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="pine" fill="#245244"><path d="M0 0l-7 10 4-1-7 10 5-1-8 10 11-2v6h4v-6l10 1-7-9 5 1L3 9l5 2Z"/></g>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 8) scale(.68)"/><use href="#pine" x="12"/>
+      <use href="#pine" transform="translate(23 11) scale(.5)"/><use href="#pine" transform="translate(31 5) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1280v310H0z"/>
+  <circle fill="#db8057" cx="953" cy="92" r="37"/>
+  <path fill="url(#far)" opacity=".44" d="M250 209l111-95 61 28 112-59 37 17 115-64 33 13 12-3 51 42 31 9 30 26 35-11 55 23 99-56 50-33 76 40 86-57 36 7v177z"/>
+  <path fill="url(#far)" opacity=".73" d="M174 205l217-82 73 29 69-34 55-36 58 22 48-23 104 50 27 5 34 22 66-11 76-39 37-13 30-25 39 6 64-32 118-36v201z"/>
+  <path fill="url(#near)" opacity=".64" d="M123 216l119-95 72 6 91-43 53 11 54 35 34-12 21 8 19-13 28-4 76 38 66 9 37 24 54 12 50 18z"/>
+  <path fill="url(#near)" d="M1280 60l-69 29-40 28-47-11-65 51-69 21-28 19-62 15h380Z"/>
+  <path fill="#dbe5d2" opacity=".7" d="M0 204h1280v106H0z"/>
+  <g fill="url(#ripples)">
+    <path d="M505 157h378l-200 5zM652 177h456l-220 7zM775 125h215l-117 3z"/>
+    <path d="M470 212h615l-231 7zM689 231h356l-115 4zM705 247h399l-243 4zM604 274h452l-214 5zM703 297h492l-160 6z"/>
+  </g>
+  <path fill="#477767" d="M1280 113q-49 34-99 47l-15 9-32-2-100 46-37 6 283 16Z"/>
+  <path fill="#315e4d" d="M0 135l310-41 160 23 92 38 78 12 25 24 47 10 47 21 50 19-809 43z"/>
+  <g fill="none" stroke="#254e40" stroke-width="2" stroke-linecap="round">
+    <path d="M794 78q7-2 12 3 3-7 11-8m3-11q6-1 10 2 2-5 8-6m-67 31q5-1 8 2 3-5 7-6"/>
+  </g>
+  <g transform="translate(896 233)">
+    <path fill="#729781" opacity=".45" d="M-10 23l39-3 48 4-48 2z"/>
+    <path fill="#be633f" d="M0 4l38 12L65 2 51 21H16z"/><path fill="#984129" d="M16 21l22-5 13 5z"/>
+    <path fill="#fffbee" d="M14 9L28-8l20 19-10 5z"/><path fill="#eacba6" d="M28-8l10 24-24-7z"/>
+  </g>
+  <path fill="#1a473e" d="M1280 193q-93 49-110 53l-57-3-30 12-28 7-33 17-44 10-59 21h361z"/>
+  <g><use href="#grove" transform="translate(1023 264) scale(.6)"/><use href="#grove" transform="translate(1055 240) scale(.9)"/><use href="#grove" transform="translate(1090 221) scale(1.2)"/><use href="#grove" transform="translate(1132 194) scale(2)"/><use href="#grove" transform="translate(1200 134) scale(3)"/></g>
+</svg>

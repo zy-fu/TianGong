@@ -1,0 +1,44 @@
+.hallChip,.welcome,.hallSummary{border:1px solid var(--line);background:linear-gradient(118deg,var(--paper),var(--soft));border-radius:var(--radius)}
+.hallChip{display:flex;gap:16px;justify-content:flex-start;width:100%;margin-top:16px;text-align:left;padding:16px 21px;white-space:normal}
+.hallChip b{max-width:48%}
+.hallChip span,.laneText{font-weight:400;color:var(--muted)}
+.hallChip progress,.hallSummary progress{flex:1;height:8px;min-width:50px;width:auto}
+.hallChip strong{color:var(--brand)}
+.hallSummary{padding:24px 27px;gap:10px}
+.hallSummary .row b{color:var(--brand);font-size:18px;font-variant-numeric:tabular-nums}
+.welcome{padding:32px;display:grid;gap:17px}.welcome p{max-width:740px}
+.flowDiagram{display:grid;gap:52px;position:relative;padding:14px 0}
+.laneLevel{display:flex;gap:16px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.laneCard{display:flex;flex-direction:column;flex:1 0 min(100%,268px);max-width:540px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 10px #122c1b05;overflow:hidden;z-index:1}
+.laneCard.active{border-color:#51986c;box-shadow:0 0 0 3px #51986c22}
+.laneCard.delivered{border-color:#77a889}
+.laneCard.issue{border-color:#c69358}
+.laneBody{background:transparent;border:0;flex:1;display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:left;justify-content:flex-start;white-space:normal;padding:18px 22px 12px;font-size:15px;font-weight:400;border-radius:0}
+.laneBody .appIcon{width:40px;height:40px}
+.laneBody .row{gap:14px}
+.laneBody h3{font-weight:650}
+.laneBody:focus-visible{outline-offset:-4px}
+.laneActions{border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 15px}
+.laneActions .link{font-size:13px;font-weight:550}
+.laneText{font-size:14px;line-height:1.6;display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#81a58c;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round}
+.laneForm{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--soft)}
+.capture{display:block;max-width:100%;border:1px solid var(--line);border-radius:9px}
+.qualityRow{display:grid;grid-template-columns:125px minmax(0,1fr) auto;gap:12px;align-items:center}
+.commitRow{display:flex;position:relative;gap:16px;align-items:center;padding:14px 0}
+.historyMap{display:flex;gap:14px;align-items:flex-start}
+.commits{flex:1;min-width:0;overflow-wrap:anywhere}
+.commitRow .grow{min-width:0}
+.commitRow+.commitRow{border-top:1px solid var(--line)}
+.commitGraph{flex:none;pointer-events:none;fill:none;stroke-width:2.2;stroke-linecap:round}
+.commitGraph circle{fill:var(--paper);stroke-width:2.7}
+.commitGraph .track0{stroke:var(--brand)}
+.commitGraph .track1{stroke:#b67b35}
+.commitGraph .track2{stroke:#7a72aa}
+.commitGraph .track3{stroke:#487f8b}
+.commitGraph .headPoint{fill:var(--brand);stroke:var(--paper)}
+@media(max-width:550px){.commitRow{flex-wrap:wrap;gap:5px}.commitRow .grow{flex:1 1 100%}.historyMap{gap:8px}}
+#rail .nav{flex-shrink:0}
+@media(min-width:681px) and (max-height:900px){.nav{padding-block:9px}.railSection{padding-block:7px 2px}.brand{padding-block:20px 12px}}
+@media(min-width:681px) and (max-height:800px){.nav{padding-block:7px}.railSection{padding-block:4px 2px}.brand{padding-block:15px 8px}#rail{gap:1px}}
+@media(max-width:740px){.hallChip{display:grid;grid-template-columns:1fr auto;gap:7px}.hallChip b{max-width:100%}.hallChip svg{display:none}.hallChip progress{width:100%}.qualityRow{grid-template-columns:88px minmax(0,1fr) auto;gap:6px}.laneForm{padding:14px}.laneBody{padding:15px}.hallSummary{padding:16px}.edges{display:none}.flowDiagram{gap:24px}.laneLevel{gap:10px}.laneLevel+.laneLevel{padding-top:22px;border-top:1px dashed var(--line)}}

@@ -1,0 +1,104 @@
+/* The same project shell remains usable at narrow widths and with keyboard navigation. */
+#rail{overflow:auto;overscroll-behavior:contain}
+.railGroup{display:contents}
+#rail .railSection{display:flex;align-items:center;justify-content:space-between;background:none;border:0;border-radius:6px;padding:6px 14px 4px;letter-spacing:1.5px;font-size:11px;color:#b3cbbd}
+#rail .railSection:hover{background:#ffffff08;color:#f7f6e9}
+#rail .nav{min-height:35px;padding-block:clamp(5px,calc(1.6vh - 8px),11px);font-size:15px}
+#rail .navCount{margin-left:auto;color:#fff6db;font-size:12px;line-height:20px;border-radius:7px;padding:0 7px;background:#c4ac6b36}
+#rail .brand{padding-block:16px 12px}
+#rail .railspace{min-height:0}
+#rail .nav span{text-overflow:ellipsis;overflow:hidden}
+.searchKey{padding:10px 13px;color:var(--muted);font-size:13px;align-self:center}
+#bar>.row{min-width:0}
+.quickFacts,.newHere{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.newHere{margin-bottom:12px;padding:14px 20px;justify-content:space-between;flex-wrap:wrap}
+.newHere .nav{color:var(--brand);font-size:14px}
+.quickFacts{background:var(--soft);border-color:transparent;justify-content:space-around;padding:3px 10px;gap:5px}
+.quickFacts button{background:none;color:var(--muted);font-size:13px;min-width:0;white-space:nowrap;font-weight:500;border:0;padding:8px 12px}
+.quickFacts button:hover{background:var(--paper)}
+.quickFacts button strong,.quickFacts button svg{color:var(--brand)}
+.quickFacts .hasAction strong,.quickFacts .hasAction svg{color:var(--warn)}
+.quickFacts .clamp{overflow:hidden;text-overflow:ellipsis;display:block}
+.newHere p,.factLine p,.playEvent p{font-size:13px}
+#v4Data,.panel,.factLine>*{min-width:0}
+.panel.compact{width:auto;min-width:0;max-width:100%;align-items:stretch;gap:12px}
+.metrics>div:not(.metric){background:linear-gradient(125deg,var(--paper),var(--soft));border-radius:var(--radius);border:1px solid var(--line);padding:17px 20px;display:flex;flex-direction:column;gap:3px}
+.metrics>div:not(.metric) b{font-size:clamp(20px,1.85vw,33px);font-variant-numeric:tabular-nums;line-height:1.35;color:var(--brand)}
+.metrics>div:not(.metric) small{font-size:13px}
+.metrics>div:not(.metric) small:empty{display:none}
+.factLine,.playEvent{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0}
+.factLine+.factLine,.playEvent+.playEvent{border-top:1px solid var(--line)}
+.factLine .grow,.playEvent .grow{flex:1 1 180px}
+.dangerText{color:var(--red)}
+.factLine .actions,.playEvent .actions{flex-wrap:wrap}
+.factLine .actions:empty{display:none}
+.tableFrame{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:540px;max-width:100%;overscroll-behavior:auto}
+.facts{font-size:14px;text-align:left;width:100%;border-spacing:0;font-variant-numeric:tabular-nums}
+.facts th,.facts td{padding:13px 16px;white-space:nowrap;vertical-align:middle}
+.facts th{font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);position:sticky;top:0;z-index:1}
+.facts td{border-top:1px solid var(--line);white-space:normal;min-width:65px;word-break:normal;overflow-wrap:anywhere}
+.facts tbody tr:hover{background:var(--soft)}
+.facts th:first-child,.facts td:first-child{text-align:left}
+.facts .link{white-space:normal;text-align:left;overflow-wrap:anywhere;max-width:320px}
+.facts small{display:block}
+.facts .nowrap{white-space:nowrap;flex-wrap:nowrap}
+.facts .appIcon{height:23px;width:23px}
+.filterRow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.filterRow .field{flex:1 1 145px;min-width:0}
+.filterRow .field select{min-width:0;width:100%}
+.playEvent{position:relative;padding:15px 0}
+.playEvent time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.playEvent .point{display:block;width:9px;height:9px;border-radius:100%;background:var(--brand);box-shadow:0 0 0 5px var(--pale)}
+.playEvent.problem .point{background:var(--warn)}
+.pickTasks{max-height:42vh;overflow:auto}
+.preserve{white-space:pre-wrap}
+.memoryChoice .matched{background:var(--pale);border-radius:8px;padding:9px 12px}
+#searchResults .item{white-space:normal;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.graphTools select{max-width:205px;padding:8px 12px}
+.graphWindow{overflow:auto;max-height:76vh;position:relative;padding:8px;cursor:grab;scrollbar-width:thin;min-width:0;touch-action:pan-x pan-y}
+.graphWindow:active{cursor:grabbing}
+.graphWindow .nodeInfo{max-width:100%;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.graphWindow [hidden]{display:none!important}
+.graphWindow .laneCard{cursor:default}
+#graphScale{font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+#visibleSteps{margin-top:-10px}
+#modal label.checkbox{overflow-wrap:anywhere}
+@media(min-width:1091px){
+ #rail .railGroup.folded{display:none}
+ #rail .nav{padding-inline:15px}
+}
+@media(max-width:1090px){
+ #rail .railSection,#rail .navCount{display:none}
+ #rail .nav{padding:11px}
+ .quickFacts{gap:0}
+}
+@media(max-height:850px) and (min-width:681px){
+ #rail .brand{padding-block:12px 9px}
+ #rail .nav{font-size:14px;min-height:31px;padding-block:5px}
+ #rail .railSection{padding-block:4px 3px}
+ #rail{gap:1px}
+}
+@media(max-width:810px){
+ .quickFacts .clamp,.searchKey span{display:none}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .graphTools select{max-width:150px}
+ .quickFacts button{font-size:12px;padding:8px}
+}
+@media(max-width:680px){
+ #rail{overflow-x:auto;overflow-y:hidden}
+ #rail .nav{height:100%;min-width:49px}
+ #rail .brand,.quickFacts button:nth-child(3),.playEvent .point{display:none}
+ .quickFacts{padding:3px}
+ .quickFacts button{font-size:12px;gap:4px}
+ .searchKey{padding:7px}
+ .metrics>div:not(.metric){padding:12px}
+ .factLine,.playEvent{gap:10px}
+ .playEvent time{font-size:12px}
+ .playEvent .grow{flex-basis:100%}
+ .newHere .actions{flex-wrap:wrap}
+ .facts td,.facts th{padding:10px}
+ .filterRow .field{flex-basis:100%}
+ .graphTools select{max-width:130px}
+ .pageHead .actions{flex-wrap:wrap}
+}
+@media(max-width:450px){#bar .desktopOpen{display:none}.pageHead .actions button{white-space:normal}}
